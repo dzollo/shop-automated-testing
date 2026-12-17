@@ -1,0 +1,1 @@
+{"id":"9eefc7f7a409ad8bcc8c00817f4cc64e.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.authentication.LoginTests.invalidCredentialsAreRejected","name":"AUTH-003 · Reject invalid credentials","status":"passed","testResultsByEnv":{"default":"8d8d397341d9710a468c09db5d56051a"}}
