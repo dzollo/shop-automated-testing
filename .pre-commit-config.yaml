@@ -1,0 +1,37 @@
+# prek-compatible configuration (works with prek and pre-commit).
+#   prek install          -> activates the pre-commit stage
+#   prek install --hook-type pre-push
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        stages: [pre-commit]
+      - id: end-of-file-fixer
+        stages: [pre-commit]
+
+  - repo: local
+    hooks:
+      - id: spotless-apply
+        name: spotless apply (format Java)
+        entry: ./gradlew spotlessApply --console=plain
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      - id: compile
+        name: compile test sources
+        entry: ./gradlew compileTestJava --console=plain
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      - id: quality-gate
+        name: static analysis and cheap tests
+        entry: ./gradlew compileTestJava checkstyleMain checkstyleTest quickTest --console=plain
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
