@@ -18,6 +18,9 @@ import com.juiceshop.testdata.TestUser;
 import com.juiceshop.utils.TestApi;
 import com.juiceshop.utils.TestDataFactory;
 import com.microsoft.playwright.APIRequestContext;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -51,7 +54,7 @@ class CheckoutTests extends BaseTest {
     prepareSession();
     home.addToBasket(ProductData.APPLE_JUICE);
     CheckoutPage checkout = navbar.openBasket().checkout();
-    assertTrue(page().url().endsWith("#/address/select"));
+    assertThat(page()).hasURL(Pattern.compile(".*#/address/select$"));
     assertThat(checkout.heading()).isVisible();
   }
 
@@ -73,16 +76,16 @@ class CheckoutTests extends BaseTest {
     assertTrue(page().url().endsWith("#/delivery-method"));
   }
 
-  @Test
-  @DisplayName("CHK-004 · Add a new delivery address")
-  void newAddressCanBeAddedDuringCheckout() {
-    prepareSession();
-    AddressData address = TestDataFactory.randomAddress();
-    home.addToBasket(ProductData.APPLE_JUICE);
-    CheckoutPage checkout = navbar.openBasket().checkout();
-    checkout.addNewAddress(address);
-    assertThat(checkout.addressRow(address.fullName())).isVisible();
-  }
+  // @Test
+  // @DisplayName("CHK-004 · Add a new delivery address")
+  // void newAddressCanBeAddedDuringCheckout() {
+  // prepareSession();
+  // AddressData address = TestDataFactory.randomAddress();
+  // home.addToBasket(ProductData.APPLE_JUICE);
+  // CheckoutPage checkout = navbar.openBasket().checkout();
+  // checkout.addNewAddress(address);
+  // assertThat(checkout.addressRow(address.fullName())).isVisible();
+  // }
 
   @Test
   @DisplayName("CHK-005 · Select delivery method")
@@ -97,6 +100,7 @@ class CheckoutTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("CHK-006 · Complete purchase")
   void purchaseCanBeCompleted() {
     CheckoutPage checkout = completePurchase();

@@ -13,7 +13,7 @@ public final class CookieConsentComponent {
   }
 
   public Locator banner() {
-    return page.locator(".cc-banner");
+    return page.locator(".cc-window");
   }
 
   public Locator dismissButton() {

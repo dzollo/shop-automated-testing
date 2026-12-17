@@ -1,7 +1,6 @@
 package com.juiceshop.tests.authentication;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.juiceshop.components.CookieConsentComponent;
 import com.juiceshop.components.NavbarComponent;
@@ -56,15 +55,11 @@ class AuthenticationSecurityTests extends BaseTest {
     LoginPage login = navbar.openLogin();
 
     login.login(user.email(), WRONG_PASSWORD);
-    String wrongPasswordError = login.error().innerText();
+    assertThat(login.error()).hasText(INVALID_CREDENTIALS_MESSAGE);
+
+    page().reload();
 
     login.login("ghost@juice-sh.op", WRONG_PASSWORD);
-    String unknownEmailError = login.error().innerText();
-
-    assertEquals(INVALID_CREDENTIALS_MESSAGE, wrongPasswordError);
-    assertEquals(
-        wrongPasswordError,
-        unknownEmailError,
-        "the error must not reveal whether the email exists");
+    assertThat(login.error()).hasText(INVALID_CREDENTIALS_MESSAGE);
   }
 }

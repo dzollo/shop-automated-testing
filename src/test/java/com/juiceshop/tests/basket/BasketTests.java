@@ -11,6 +11,8 @@ import com.juiceshop.pages.BasketPage;
 import com.juiceshop.pages.HomePage;
 import com.juiceshop.testdata.ProductData;
 import com.juiceshop.utils.TestApi;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -46,6 +48,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("BSK-002 · Add product to basket")
   void productCanBeAdded() {
     add(ProductData.APPLE_JUICE);

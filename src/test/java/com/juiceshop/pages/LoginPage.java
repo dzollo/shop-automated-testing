@@ -3,6 +3,7 @@ package com.juiceshop.pages;
 import com.juiceshop.core.BasePage;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 
 /** The login view (/login). */
 public final class LoginPage extends BasePage {
@@ -19,12 +20,14 @@ public final class LoginPage extends BasePage {
   public LoginPage login(String email, String password) {
     page.locator("#email").fill(email);
     page.locator("#password").fill(password);
-    page.locator("#loginButton").click();
-    // the session token and basket id land in storage before the app navigates away;
-    // for rejected logins the error message appears instead
-    page.waitForFunction(
-        "() => (localStorage.getItem('token') !== null && sessionStorage.getItem('bid') !== null)"
-            + " || document.querySelector('p.error') !== null");
+    Response response =
+        page.waitForResponse(
+            r -> r.url().endsWith("/rest/user/login"), () -> page.locator("#loginButton").click());
+    if (response.ok()) {
+      page.waitForFunction(
+          "() => localStorage.getItem('token') !== null"
+              + " && sessionStorage.getItem('bid') !== null");
+    }
     return this;
   }
 
@@ -37,7 +40,7 @@ public final class LoginPage extends BasePage {
   }
 
   public Locator error() {
-    return page.locator("p.error");
+    return page.locator(".error");
   }
 
   public Locator matError(String message) {

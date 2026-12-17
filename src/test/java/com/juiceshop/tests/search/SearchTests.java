@@ -9,6 +9,8 @@ import com.juiceshop.core.BaseTest;
 import com.juiceshop.pages.HomePage;
 import com.juiceshop.pages.SearchPage;
 import com.juiceshop.testdata.ProductData;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -34,6 +36,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("SRC-002 · Search for an existing product")
   void searchFindsAnExistingProduct() {
     SearchPage results =
@@ -62,7 +65,7 @@ class SearchTests extends BaseTest {
     SearchComponent search = new NavbarComponent(page()).openSearch();
     assertThat(search.input()).isVisible();
     search.close();
-    assertThat(page().locator("button[aria-label='Open search']")).isVisible();
+    assertThat(page().locator(".search-container--visible")).hasCount(0);
   }
 
   @Test

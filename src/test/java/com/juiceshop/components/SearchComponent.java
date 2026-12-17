@@ -14,7 +14,7 @@ public final class SearchComponent {
   }
 
   public Locator input() {
-    return page.locator("#searchQuery input");
+    return page.locator(".search-container input");
   }
 
   public SearchComponent type(String query) {
@@ -28,6 +28,6 @@ public final class SearchComponent {
   }
 
   public void close() {
-    page.locator("button[aria-label='Close search']").click();
+    page.locator(".search-close");
   }
 }

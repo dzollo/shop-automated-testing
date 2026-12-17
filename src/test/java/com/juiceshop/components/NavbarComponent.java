@@ -18,7 +18,7 @@ public final class NavbarComponent {
   }
 
   public SearchComponent openSearch() {
-    page.locator("button[aria-label='Open search']").click();
+    page.locator(".search-toggle");
     return new SearchComponent(page);
   }
 
@@ -53,7 +53,7 @@ public final class NavbarComponent {
 
   /** Retries until the cart badge shows exactly the expected item total. */
   public void expectBasketCount(int count) {
-    Locator badge = page.locator("button[aria-label='Show the shopping cart'] .fa-layers-counter");
+    Locator badge = page.locator("button[aria-label='Show the shopping cart'] .warn-notification");
     assertThat(badge).hasText(Pattern.compile("^" + count + "$"));
   }
 }

@@ -9,6 +9,8 @@ import com.juiceshop.pages.HomePage;
 import com.juiceshop.pages.LoginPage;
 import com.juiceshop.testdata.TestUser;
 import com.juiceshop.utils.TestApi;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -40,6 +42,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("AUTH-002 · Log in with valid credentials")
   void validCredentialsLogIn() {
     TestUser user = TestApi.registerUser(page().request());
