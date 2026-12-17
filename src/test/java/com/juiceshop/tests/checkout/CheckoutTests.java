@@ -20,7 +20,6 @@ import com.juiceshop.utils.TestDataFactory;
 import com.microsoft.playwright.APIRequestContext;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
-import java.util.regex.Pattern;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -54,7 +53,7 @@ class CheckoutTests extends BaseTest {
     prepareSession();
     home.addToBasket(ProductData.APPLE_JUICE);
     CheckoutPage checkout = navbar.openBasket().checkout();
-    assertThat(page()).hasURL(Pattern.compile(".*#/address/select$"));
+    assertTrue(page().url().endsWith("#/address/select"));
     assertThat(checkout.heading()).isVisible();
   }
 
@@ -76,19 +75,8 @@ class CheckoutTests extends BaseTest {
     assertTrue(page().url().endsWith("#/delivery-method"));
   }
 
-  // @Test
-  // @DisplayName("CHK-004 · Add a new delivery address")
-  // void newAddressCanBeAddedDuringCheckout() {
-  // prepareSession();
-  // AddressData address = TestDataFactory.randomAddress();
-  // home.addToBasket(ProductData.APPLE_JUICE);
-  // CheckoutPage checkout = navbar.openBasket().checkout();
-  // checkout.addNewAddress(address);
-  // assertThat(checkout.addressRow(address.fullName())).isVisible();
-  // }
-
   @Test
-  @DisplayName("CHK-005 · Select delivery method")
+  @DisplayName("CHK-004 · Select delivery method")
   void deliveryMethodCanBeSelected() {
     Session session = prepareSession();
     home.addToBasket(ProductData.APPLE_JUICE);
@@ -101,14 +89,14 @@ class CheckoutTests extends BaseTest {
 
   @Test
   @Severity(SeverityLevel.CRITICAL)
-  @DisplayName("CHK-006 · Complete purchase")
+  @DisplayName("CHK-005 · Complete purchase")
   void purchaseCanBeCompleted() {
     CheckoutPage checkout = completePurchase();
     assertEquals(THANK_YOU, checkout.confirmationHeading());
   }
 
   @Test
-  @DisplayName("CHK-007 · Verify order confirmation")
+  @DisplayName("CHK-006 · Verify order confirmation")
   void confirmationListsThePurchasedProductsAndEmptiesTheBasket() {
     CheckoutPage checkout = completePurchase();
     assertEquals(THANK_YOU, checkout.confirmationHeading());
