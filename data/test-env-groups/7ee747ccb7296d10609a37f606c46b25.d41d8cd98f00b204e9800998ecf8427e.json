@@ -1,1 +1,1 @@
-{"id":"7ee747ccb7296d10609a37f606c46b25.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.basket.BasketTests.quantityCanBeIncreased","name":"BSK-004 · Increase product quantity","status":"passed","testResultsByEnv":{"default":"db01ea7f8050f5b6249d1801f714d5db"}}
+{"id":"7ee747ccb7296d10609a37f606c46b25.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.basket.BasketTests.quantityCanBeIncreased","name":"BSK-004 · Increase product quantity","status":"passed","testResultsByEnv":{"default":"9b3727bd5b3a3b243cce265e5180c254"}}
