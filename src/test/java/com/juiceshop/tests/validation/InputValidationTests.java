@@ -38,7 +38,7 @@ class InputValidationTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.NORMAL)
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("VAL-001 · Reject malformed input in application forms")
   void registrationFormRejectsMalformedInput() {
     RegistrationPage registration = new RegistrationPage(page()).open();
@@ -56,7 +56,7 @@ class InputValidationTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.NORMAL)
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("VAL-002 · Handle unexpected search input safely")
   void hostileSearchInputCannotExecuteScripts() {
     List<String> dialogs = new ArrayList<>();

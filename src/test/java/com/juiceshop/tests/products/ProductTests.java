@@ -12,6 +12,8 @@ import com.juiceshop.pages.ProductPage;
 import com.juiceshop.pages.SearchPage;
 import com.juiceshop.testdata.ProductData;
 import com.juiceshop.utils.TestApi;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
@@ -33,6 +35,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("PRD-001 · Display product catalog")
   void catalogDisplaysProducts() {
     assertThat(home.grid()).isVisible();
@@ -40,6 +43,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("PRD-002 · Open product details")
   void productDetailsOpen() {
     ProductPage product = home.openProduct(ProductData.APPLE_JUICE);
@@ -49,6 +53,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("PRD-003 · Verify product name and price")
   void productPriceMatchesTheCatalogApi() {
     ProductPage product = home.openProduct(ProductData.APPLE_JUICE);
@@ -58,6 +63,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @Disabled(
       "No category filter control exists in the Juice Shop v20 catalog UI (verified against"
           + " markup); scenario kept pending a UI that provides it.")
@@ -65,6 +71,7 @@ class ProductTests extends BaseTest {
   void filterByCategory() {}
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @Disabled(
       "No product sort control exists in the Juice Shop v20 catalog UI (verified against markup);"
           + " scenario kept pending a UI that provides it.")
@@ -72,6 +79,7 @@ class ProductTests extends BaseTest {
   void sortProducts() {}
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("PRD-006 · Handle empty catalog results")
   void emptyCatalogShowsAnEmptyState() {
     SearchPage results = new SearchPage(page()).openQuery("zzz-no-such-product");

@@ -29,6 +29,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("SRC-001 · Open search field")
   void searchFieldOpens() {
     SearchComponent search = new NavbarComponent(page()).openSearch();
@@ -45,6 +46,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("SRC-003 · Search for a nonexistent product")
   void searchHandlesUnknownProducts() {
     SearchPage results =
@@ -53,6 +55,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("SRC-004 · Search using partial product name")
   void partialSearchFindsMatchingProducts() {
     SearchPage results = new NavbarComponent(page()).openSearch().type("Rasp").submit();
@@ -60,6 +63,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @DisplayName("SRC-005 · Close search field")
   void searchFieldCloses() {
     SearchComponent search = new NavbarComponent(page()).openSearch();
@@ -69,6 +73,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @DisplayName("SRC-006 · Verify search results after page refresh")
   void searchResultsSurviveARefresh() {
     SearchPage results = new NavbarComponent(page()).openSearch().type("apple").submit();

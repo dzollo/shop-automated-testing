@@ -9,6 +9,8 @@ import com.juiceshop.components.SideMenuComponent;
 import com.juiceshop.core.BaseTest;
 import com.juiceshop.pages.BasketPage;
 import com.juiceshop.pages.HomePage;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -29,6 +31,7 @@ class NavigationTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.BLOCKER)
   @DisplayName("NAV-001 · Navigate to home page")
   void homePageDisplaysTheCatalog() {
     assertThat(home.grid()).isVisible();
@@ -39,6 +42,7 @@ class NavigationTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("NAV-002 · Open and close side navigation")
   void sideNavigationOpensAndCloses() {
     SideMenuComponent menu = new NavbarComponent(page()).openSideMenu();
@@ -48,6 +52,7 @@ class NavigationTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("NAV-003 · Navigate to pages through side navigation")
   void sideNavigationReachesTheAboutPage() {
     SideMenuComponent menu = new NavbarComponent(page()).openSideMenu();
@@ -57,6 +62,7 @@ class NavigationTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @DisplayName("NAV-004 · Verify browser back/forward navigation")
   void browserHistoryMovesBetweenRoutes() {
     new NavbarComponent(page()).openBasket();
@@ -69,6 +75,7 @@ class NavigationTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("NAV-005 · Verify navigation on page refresh")
   void refreshKeepsTheCurrentRoute() {
     BasketPage basket = new BasketPage(page()).open();

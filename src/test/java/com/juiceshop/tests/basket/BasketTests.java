@@ -41,6 +41,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-001 · Open basket")
   void basketOpens() {
     BasketPage basket = navbar.openBasket();
@@ -48,7 +49,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.CRITICAL)
+  @Severity(SeverityLevel.BLOCKER)
   @DisplayName("BSK-002 · Add product to basket")
   void productCanBeAdded() {
     add(ProductData.APPLE_JUICE);
@@ -57,6 +58,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-003 · Verify basket item count")
   void itemCountCountsEveryUnit() {
     add(ProductData.APPLE_JUICE);
@@ -65,6 +67,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-004 · Increase product quantity")
   void quantityCanBeIncreased() {
     add(ProductData.APPLE_JUICE);
@@ -75,6 +78,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-005 · Decrease product quantity")
   void quantityCanBeDecreased() {
     add(ProductData.APPLE_JUICE);
@@ -85,6 +89,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-006 · Remove product from basket")
   void productCanBeRemoved() {
     add(ProductData.APPLE_JUICE);
@@ -95,6 +100,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("BSK-007 · Verify basket total")
   void totalMatchesUnitPricesTimesQuantities() {
     add(ProductData.APPLE_JUICE);
@@ -108,6 +114,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-008 · Verify basket persistence after refresh")
   void basketSurvivesARefresh() {
     add(ProductData.APPLE_JUICE);

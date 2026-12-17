@@ -48,6 +48,7 @@ class CheckoutTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("CHK-001 · Start checkout with populated basket")
   void checkoutStartsFromTheBasket() {
     prepareSession();
@@ -58,6 +59,7 @@ class CheckoutTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("CHK-002 · Prevent checkout with empty basket")
   void emptyBasketCannotBeCheckedOut() {
     BasketPage basket = navbar.openBasket();
@@ -65,6 +67,7 @@ class CheckoutTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("CHK-003 · Select delivery address")
   void deliveryAddressCanBeSelected() {
     Session session = prepareSession();
@@ -76,6 +79,7 @@ class CheckoutTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("CHK-004 · Select delivery method")
   void deliveryMethodCanBeSelected() {
     Session session = prepareSession();
@@ -88,7 +92,7 @@ class CheckoutTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.CRITICAL)
+  @Severity(SeverityLevel.BLOCKER)
   @DisplayName("CHK-005 · Complete purchase")
   void purchaseCanBeCompleted() {
     CheckoutPage checkout = completePurchase();
@@ -96,6 +100,7 @@ class CheckoutTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("CHK-006 · Verify order confirmation")
   void confirmationListsThePurchasedProductsAndEmptiesTheBasket() {
     CheckoutPage checkout = completePurchase();

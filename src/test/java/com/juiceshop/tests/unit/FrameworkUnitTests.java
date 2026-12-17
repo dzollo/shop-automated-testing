@@ -13,6 +13,8 @@ import com.juiceshop.testdata.CardData;
 import com.juiceshop.testdata.TestUser;
 import com.juiceshop.utils.Money;
 import com.juiceshop.utils.TestDataFactory;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -23,6 +25,7 @@ import org.junit.jupiter.api.Test;
 class FrameworkUnitTests {
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @DisplayName("Configuration · defaults are loadable")
   void configurationDefaultsAreLoadable() {
     assertNotNull(TestConfig.load().baseUrl());
@@ -32,6 +35,7 @@ class FrameworkUnitTests {
   }
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @DisplayName("Test data · generated users are unique and valid")
   void generatedUsersAreUniqueAndValid() {
     TestUser first = TestUser.unique();
@@ -42,6 +46,7 @@ class FrameworkUnitTests {
   }
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @DisplayName("Test data · generated checkout data satisfies Juice Shop validators")
   void generatedCheckoutDataSatisfiesValidators() {
     AddressData address = TestDataFactory.randomAddress();
@@ -54,6 +59,7 @@ class FrameworkUnitTests {
   }
 
   @Test
+  @Severity(SeverityLevel.MINOR)
   @DisplayName("Money · parses displayed currency strings")
   void moneyParsingHandlesDisplayFormats() {
     assertEquals(6.97, Money.parse("6.97¤"), 1e-9);

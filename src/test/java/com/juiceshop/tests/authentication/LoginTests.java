@@ -35,6 +35,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("AUTH-001 · Open login page")
   void loginPageOpens() {
     LoginPage login = navbar.openLogin();
@@ -42,7 +43,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.CRITICAL)
+  @Severity(SeverityLevel.BLOCKER)
   @DisplayName("AUTH-002 · Log in with valid credentials")
   void validCredentialsLogIn() {
     TestUser user = TestApi.registerUser(page().request());
@@ -53,6 +54,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("AUTH-003 · Reject invalid credentials")
   void invalidCredentialsAreRejected() {
     LoginPage login = navbar.openLogin();
@@ -61,6 +63,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("AUTH-004 · Validate required login fields")
   void requiredLoginFieldsAreEnforced() {
     LoginPage login = navbar.openLogin();
@@ -71,6 +74,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("AUTH-005 · Log out successfully")
   void logoutEndsTheSession() {
     TestUser user = TestApi.registerUser(page().request());
@@ -82,6 +86,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("AUTH-006 · Preserve authenticated state after refresh")
   void sessionSurvivesARefresh() {
     TestUser user = TestApi.registerUser(page().request());

@@ -8,6 +8,8 @@ import com.juiceshop.core.BaseTest;
 import com.juiceshop.pages.HomePage;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -33,6 +35,7 @@ class RussianFederationComplianceTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.TRIVIAL)
   @DisplayName("RU-001 · Verify availability of Russian language")
   void russianLanguageIsAvailable() {
     navbar.openLanguageMenu();
@@ -41,6 +44,7 @@ class RussianFederationComplianceTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.TRIVIAL)
   @DisplayName("RU-002 · Verify personal data processing policy availability")
   void privacyPolicyIsAccessibleToUsers() {
     home.open("/#/privacy-security/privacy-policy");
@@ -49,6 +53,7 @@ class RussianFederationComplianceTests extends BaseTest {
   }
 
   @Test
+  @Severity(SeverityLevel.TRIVIAL)
   @DisplayName("RU-003 · Verify cookie consent can be dismissed")
   void cookieConsentCanBeDismissedWithoutAccepting() {
     home.open("/");
