@@ -1,1 +1,0 @@
-{"id":"7dda545950f7b79086d600e1efecbe1b.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.authentication.LoginTests.sessionSurvivesARefresh","name":"AUTH-006 · Preserve authenticated state after refresh","status":"passed","testResultsByEnv":{"default":"c19c6f02fe3b3ec70943746bd95ccd61"}}
