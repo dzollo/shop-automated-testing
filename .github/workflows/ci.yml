@@ -51,7 +51,7 @@ jobs:
       - run: ./gradlew installBrowsers
 
       - name: Run UI test suite
-        run: ./gradlew test
+        run: ./gradlew clean test --no-build-cache
 
       - name: Prepare Allure metadata
         if: always()
@@ -64,7 +64,7 @@ jobs:
           Operating System=Ubuntu Latest
           Java=25
           Framework=Playwright Java
-          Test Framework=JUnit 5
+          Test Framework=JUnit 6
           EOF
 
           cat > build/allure-results/executor.json <<EOF
@@ -92,7 +92,20 @@ jobs:
 
       - name: Generate Allure report
         if: always()
-        run: allure generate build/allure-results -o allure-report --clean
+        run: |
+          RESULT_COUNT=$(find build/allure-results \
+            -maxdepth 1 \
+            -type f \
+            -name '*-result.json' | wc -l)
+
+          echo "Allure test results found: $RESULT_COUNT"
+
+          if [ "$RESULT_COUNT" -eq 0 ]; then
+            echo "::error::No Allure test results were generated!"
+            exit 1
+          fi
+
+          allure generate build/allure-results -o allure-report --clean
 
       - name: Upload Allure report
         if: always()

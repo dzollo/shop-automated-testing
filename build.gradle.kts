@@ -38,6 +38,12 @@ tasks.test {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    outputs.doNotCacheIf(
+        "Allure results must be regenerated on every test execution"
+    ) { true }
+}
+
 tasks.register<Test>("businessTests") {
     group = "verification"
     description = "Runs the business quality suite (every scenario except ru-compliance observations)."
