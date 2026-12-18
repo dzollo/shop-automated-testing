@@ -1,1 +1,1 @@
-{"id":"2c62e90861450fd7db27e4e31c07f049.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.authentication.LoginTests.validCredentialsLogIn","name":"AUTH-002 · Log in with valid credentials","status":"passed","testResultsByEnv":{"default":"ab6854abd698d22631a992d83aa6b226"}}
+{"id":"2c62e90861450fd7db27e4e31c07f049.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.authentication.LoginTests.validCredentialsLogIn","name":"AUTH-002 · Log in with valid credentials","status":"passed","testResultsByEnv":{"default":"f039c1f7ee3e7f21cb61414aecee91c7"}}

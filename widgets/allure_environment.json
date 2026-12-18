@@ -1,1 +1,1 @@
-[]
+[{"name":"Application","values":["OWASP Juice Shop 20.5.0"]},{"name":"Browser","values":["Chromium"]},{"name":"Operating","values":["System=Ubuntu Latest"]},{"name":"Java","values":["25"]},{"name":"Framework","values":["Playwright Java"]},{"name":"Test","values":["Framework=JUnit 5"]}]
