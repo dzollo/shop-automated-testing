@@ -1,0 +1,1 @@
+{"id":"693b219455be19740af098365d8cd67e.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.checkout.CheckoutTests.emptyBasketCannotBeCheckedOut","name":"CHK-002 · Prevent checkout with empty basket","status":"passed","testResultsByEnv":{"default":"00764102fe7efe7eb96335b0315c91e4"}}

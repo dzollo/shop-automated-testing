@@ -1,0 +1,1 @@
+{"id":"3d87f9ee6319ce34e01f4b689f521898.d41d8cd98f00b204e9800998ecf8427e","fullName":"com.juiceshop.tests.validation.InputValidationTests.registrationFormRejectsMalformedInput","name":"VAL-001 · Reject malformed input in application forms","status":"passed","testResultsByEnv":{"default":"de78012b9b031de7ee83081f761c1e22"}}
