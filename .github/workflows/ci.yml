@@ -53,6 +53,31 @@ jobs:
       - name: Run UI test suite
         run: ./gradlew test
 
+      - name: Prepare Allure metadata
+        if: always()
+        run: |
+          mkdir -p build/allure-results
+
+          cat > build/allure-results/environment.properties <<'EOF'
+          Application=OWASP Juice Shop 20.5.0
+          Browser=Chromium
+          Operating System=Ubuntu Latest
+          Java=25
+          Framework=Playwright Java
+          Test Framework=JUnit 5
+          EOF
+
+          cat > build/allure-results/executor.json <<EOF
+          {
+            "reportName": "Juice Shop UI Automation",
+            "buildOrder": ${GITHUB_RUN_NUMBER},
+            "name": "GitHub Actions",
+            "type": "github",
+            "buildName": "${GITHUB_WORKFLOW} #${GITHUB_RUN_NUMBER}",
+            "buildUrl": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          }
+          EOF
+
       - name: Upload Allure results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -9,14 +9,17 @@ import com.juiceshop.pages.HomePage;
 import com.juiceshop.pages.LoginPage;
 import com.juiceshop.testdata.TestUser;
 import com.juiceshop.utils.TestApi;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 @Tag("authentication")
+@Feature("Authentication")
 @DisplayName("User account and authentication")
 class LoginTests extends BaseTest {
 
@@ -35,6 +38,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Story("Login page")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("AUTH-001 · Open login page")
   void loginPageOpens() {
@@ -43,7 +47,8 @@ class LoginTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.BLOCKER)
+  @Story("Successful login")
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("AUTH-002 · Log in with valid credentials")
   void validCredentialsLogIn() {
     TestUser user = TestApi.registerUser(page().request());
@@ -54,7 +59,8 @@ class LoginTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.CRITICAL)
+  @Story("Invalid credentials")
+  @Severity(SeverityLevel.NORMAL)
   @DisplayName("AUTH-003 · Reject invalid credentials")
   void invalidCredentialsAreRejected() {
     LoginPage login = navbar.openLogin();
@@ -63,6 +69,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Story("Required field validation")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("AUTH-004 · Validate required login fields")
   void requiredLoginFieldsAreEnforced() {
@@ -74,6 +81,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Story("Logout")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("AUTH-005 · Log out successfully")
   void logoutEndsTheSession() {
@@ -86,6 +94,7 @@ class LoginTests extends BaseTest {
   }
 
   @Test
+  @Story("Session persistence")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("AUTH-006 · Preserve authenticated state after refresh")
   void sessionSurvivesARefresh() {
@@ -93,7 +102,8 @@ class LoginTests extends BaseTest {
     new LoginPage(page()).open().login(user.email(), user.password());
     page().reload();
     navbar.openAccountMenu();
-    // after a refresh the navbar shows the logged-in menu (Logout) instead of Login
+    // After a refresh, the navbar shows the logged-in menu (Logout) instead of
+    // Login.
     assertThat(page().locator("#navbarLogoutButton")).isVisible();
     assertThat(page().locator("#navbarLoginButton")).isHidden();
     page().keyboard().press("Escape");

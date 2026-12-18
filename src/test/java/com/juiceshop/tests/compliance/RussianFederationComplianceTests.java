@@ -8,8 +8,10 @@ import com.juiceshop.core.BaseTest;
 import com.juiceshop.pages.HomePage;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -20,6 +22,8 @@ import org.junit.jupiter.api.Test;
  * observations, not legal certification, and are excluded from the business quality score.
  */
 @Tag("ru-compliance")
+@Feature("Regulatory Compliance")
+@Story("Russian Federation edition")
 @DisplayName("RU compliance · Russian Federation edition")
 class RussianFederationComplianceTests extends BaseTest {
 
@@ -54,7 +58,7 @@ class RussianFederationComplianceTests extends BaseTest {
 
   @Test
   @Severity(SeverityLevel.TRIVIAL)
-  @DisplayName("RU-003 · Verify cookie consent can be dismissed")
+  @DisplayName("RU-003 · Verify cookie consent can be dismissed without accepting")
   void cookieConsentCanBeDismissedWithoutAccepting() {
     home.open("/");
     CookieConsentComponent consent = new CookieConsentComponent(page());

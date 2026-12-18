@@ -14,14 +14,34 @@ public final class PlaywrightManager implements AutoCloseable {
   private final BrowserConfig browserConfig = BrowserConfig.load();
   private final Playwright playwright;
   private final Browser browser;
+
   private Page page;
+  private boolean closed;
 
   private PlaywrightManager() {
-    playwright = BrowserFactory.playwright();
-    browser = BrowserFactory.launch(playwright, browserConfig);
+    Playwright createdPlaywright = BrowserFactory.playwright();
+    Browser createdBrowser;
+
+    try {
+      createdBrowser = BrowserFactory.launch(createdPlaywright, browserConfig);
+    } catch (RuntimeException | Error e) {
+      try {
+        createdPlaywright.close();
+      } catch (RuntimeException cleanupException) {
+        e.addSuppressed(cleanupException);
+      }
+      throw e;
+    }
+
+    playwright = createdPlaywright;
+    browser = createdBrowser;
   }
 
   public static void start() {
+    if (CURRENT.get() != null) {
+      throw new IllegalStateException("Playwright manager is already initialized on this thread.");
+    }
+
     CURRENT.set(new PlaywrightManager());
   }
 
@@ -33,10 +53,15 @@ public final class PlaywrightManager implements AutoCloseable {
   }
 
   public Page page() {
+    if (closed) {
+      throw new IllegalStateException("Playwright manager is already closed.");
+    }
+
     if (page == null) {
       page = BrowserFactory.context(browser, browserConfig).newPage();
       page.setDefaultTimeout(TestConfig.load().timeoutMs());
     }
+
     return page;
   }
 
@@ -49,11 +74,47 @@ public final class PlaywrightManager implements AutoCloseable {
 
   @Override
   public void close() {
-    if (page != null) {
-      page.context().close();
+    if (closed) {
+      return;
     }
-    browser.close();
-    playwright.close();
-    CURRENT.remove();
+
+    closed = true;
+    RuntimeException failure = null;
+
+    try {
+      if (page != null) {
+        page.context().close();
+      }
+    } catch (RuntimeException e) {
+      failure = e;
+    }
+
+    try {
+      browser.close();
+    } catch (RuntimeException e) {
+      if (failure == null) {
+        failure = e;
+      } else {
+        failure.addSuppressed(e);
+      }
+    }
+
+    try {
+      playwright.close();
+    } catch (RuntimeException e) {
+      if (failure == null) {
+        failure = e;
+      } else {
+        failure.addSuppressed(e);
+      }
+    } finally {
+      if (CURRENT.get() == this) {
+        CURRENT.remove();
+      }
+    }
+
+    if (failure != null) {
+      throw failure;
+    }
   }
 }

@@ -11,14 +11,17 @@ import com.juiceshop.pages.BasketPage;
 import com.juiceshop.pages.HomePage;
 import com.juiceshop.testdata.ProductData;
 import com.juiceshop.utils.TestApi;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 @Tag("basket")
+@Feature("Basket")
 @DisplayName("Basket")
 class BasketTests extends BaseTest {
 
@@ -41,6 +44,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Story("Basket navigation")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-001 · Open basket")
   void basketOpens() {
@@ -49,7 +53,8 @@ class BasketTests extends BaseTest {
   }
 
   @Test
-  @Severity(SeverityLevel.BLOCKER)
+  @Story("Adding products")
+  @Severity(SeverityLevel.CRITICAL)
   @DisplayName("BSK-002 · Add product to basket")
   void productCanBeAdded() {
     add(ProductData.APPLE_JUICE);
@@ -58,6 +63,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Story("Basket item count")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-003 · Verify basket item count")
   void itemCountCountsEveryUnit() {
@@ -67,6 +73,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Story("Item quantity")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-004 · Increase product quantity")
   void quantityCanBeIncreased() {
@@ -78,6 +85,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Story("Item quantity")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-005 · Decrease product quantity")
   void quantityCanBeDecreased() {
@@ -89,6 +97,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Story("Removing products")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-006 · Remove product from basket")
   void productCanBeRemoved() {
@@ -100,6 +109,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Story("Basket total")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("BSK-007 · Verify basket total")
   void totalMatchesUnitPricesTimesQuantities() {
@@ -114,6 +124,7 @@ class BasketTests extends BaseTest {
   }
 
   @Test
+  @Story("Basket persistence")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("BSK-008 · Verify basket persistence after refresh")
   void basketSurvivesARefresh() {

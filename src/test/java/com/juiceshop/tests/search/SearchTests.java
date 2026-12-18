@@ -9,14 +9,17 @@ import com.juiceshop.core.BaseTest;
 import com.juiceshop.pages.HomePage;
 import com.juiceshop.pages.SearchPage;
 import com.juiceshop.testdata.ProductData;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 @Tag("search")
+@Feature("Product Search")
 @DisplayName("Search")
 class SearchTests extends BaseTest {
 
@@ -29,6 +32,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Story("Search input")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("SRC-001 · Open search field")
   void searchFieldOpens() {
@@ -37,6 +41,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Story("Matching products")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("SRC-002 · Search for an existing product")
   void searchFindsAnExistingProduct() {
@@ -46,6 +51,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Story("Empty search results")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("SRC-003 · Search for a nonexistent product")
   void searchHandlesUnknownProducts() {
@@ -55,6 +61,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Story("Matching products")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("SRC-004 · Search using partial product name")
   void partialSearchFindsMatchingProducts() {
@@ -63,6 +70,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Story("Search input")
   @Severity(SeverityLevel.MINOR)
   @DisplayName("SRC-005 · Close search field")
   void searchFieldCloses() {
@@ -73,6 +81,7 @@ class SearchTests extends BaseTest {
   }
 
   @Test
+  @Story("Search state persistence")
   @Severity(SeverityLevel.MINOR)
   @DisplayName("SRC-006 · Verify search results after page refresh")
   void searchResultsSurviveARefresh() {

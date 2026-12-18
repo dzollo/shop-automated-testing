@@ -9,15 +9,19 @@ import com.juiceshop.pages.HomePage;
 import com.juiceshop.pages.LoginPage;
 import com.juiceshop.testdata.TestUser;
 import com.juiceshop.utils.TestApi;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /** Broken Authentication checks from the OWASP Juice Shop vulnerability classification. */
+@Tag("authentication")
 @Tag("security")
+@Feature("Authentication")
 @DisplayName("Security · Broken Authentication")
 class AuthenticationSecurityTests extends BaseTest {
 
@@ -37,6 +41,7 @@ class AuthenticationSecurityTests extends BaseTest {
   }
 
   @Test
+  @Story("Protected route access")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("AUTH-007 · Prevent unauthenticated access to protected pages")
   void protectedRoutesRejectAnonymousVisitors() {
@@ -48,6 +53,7 @@ class AuthenticationSecurityTests extends BaseTest {
   }
 
   @Test
+  @Story("Credential validation")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("AUTH-008 · Reject invalid login credentials")
   void loginRejectsInvalidCredentialsWithoutUserEnumeration() {

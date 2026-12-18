@@ -13,18 +13,22 @@ import com.juiceshop.testdata.CardData;
 import com.juiceshop.testdata.TestUser;
 import com.juiceshop.utils.Money;
 import com.juiceshop.utils.TestDataFactory;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /** Fast framework checks that need no running Juice Shop instance. */
 @Tag("unit")
+@Feature("Test Framework")
 @DisplayName("Framework unit checks")
 class FrameworkUnitTests {
 
   @Test
+  @Story("Configuration Management")
   @Severity(SeverityLevel.MINOR)
   @DisplayName("Configuration · defaults are loadable")
   void configurationDefaultsAreLoadable() {
@@ -35,6 +39,7 @@ class FrameworkUnitTests {
   }
 
   @Test
+  @Story("Test Data Generation")
   @Severity(SeverityLevel.MINOR)
   @DisplayName("Test data · generated users are unique and valid")
   void generatedUsersAreUniqueAndValid() {
@@ -46,6 +51,7 @@ class FrameworkUnitTests {
   }
 
   @Test
+  @Story("Test Data Generation")
   @Severity(SeverityLevel.MINOR)
   @DisplayName("Test data · generated checkout data satisfies Juice Shop validators")
   void generatedCheckoutDataSatisfiesValidators() {
@@ -59,6 +65,7 @@ class FrameworkUnitTests {
   }
 
   @Test
+  @Story("Test Data Generation")
   @Severity(SeverityLevel.MINOR)
   @DisplayName("Money · parses displayed currency strings")
   void moneyParsingHandlesDisplayFormats() {

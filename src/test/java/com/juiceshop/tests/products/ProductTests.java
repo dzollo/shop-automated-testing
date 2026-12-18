@@ -12,8 +12,10 @@ import com.juiceshop.pages.ProductPage;
 import com.juiceshop.pages.SearchPage;
 import com.juiceshop.testdata.ProductData;
 import com.juiceshop.utils.TestApi;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
@@ -21,6 +23,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 @Tag("products")
+@Feature("Product Catalog")
 @DisplayName("Product catalog")
 class ProductTests extends BaseTest {
 
@@ -35,6 +38,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Story("Catalog display")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("PRD-001 · Display product catalog")
   void catalogDisplaysProducts() {
@@ -43,6 +47,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Story("Product details")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("PRD-002 · Open product details")
   void productDetailsOpen() {
@@ -53,6 +58,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Story("Product pricing")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("PRD-003 · Verify product name and price")
   void productPriceMatchesTheCatalogApi() {
@@ -63,6 +69,7 @@ class ProductTests extends BaseTest {
   }
 
   @Test
+  @Story("Category filtering")
   @Severity(SeverityLevel.MINOR)
   @Disabled(
       "No category filter control exists in the Juice Shop v20 catalog UI (verified against"
@@ -71,6 +78,7 @@ class ProductTests extends BaseTest {
   void filterByCategory() {}
 
   @Test
+  @Story("Product sorting")
   @Severity(SeverityLevel.MINOR)
   @Disabled(
       "No product sort control exists in the Juice Shop v20 catalog UI (verified against markup);"
@@ -79,6 +87,7 @@ class ProductTests extends BaseTest {
   void sortProducts() {}
 
   @Test
+  @Story("Empty search results")
   @Severity(SeverityLevel.NORMAL)
   @DisplayName("PRD-006 · Handle empty catalog results")
   void emptyCatalogShowsAnEmptyState() {

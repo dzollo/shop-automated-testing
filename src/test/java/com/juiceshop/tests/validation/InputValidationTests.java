@@ -11,8 +11,10 @@ import com.juiceshop.pages.HomePage;
 import com.juiceshop.pages.RegistrationPage;
 import com.juiceshop.pages.SearchPage;
 import com.juiceshop.testdata.ProductData;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +25,7 @@ import org.junit.jupiter.api.Test;
 
 /** Improper Input Validation checks from the OWASP Juice Shop vulnerability classification. */
 @Tag("validation")
+@Feature("Input Validation")
 @DisplayName("Security · Improper Input Validation")
 class InputValidationTests extends BaseTest {
 
@@ -38,6 +41,7 @@ class InputValidationTests extends BaseTest {
   }
 
   @Test
+  @Story("Registration Form Validation")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("VAL-001 · Reject malformed input in application forms")
   void registrationFormRejectsMalformedInput() {
@@ -56,6 +60,7 @@ class InputValidationTests extends BaseTest {
   }
 
   @Test
+  @Story("Search Input Security")
   @Severity(SeverityLevel.CRITICAL)
   @DisplayName("VAL-002 · Handle unexpected search input safely")
   void hostileSearchInputCannotExecuteScripts() {
